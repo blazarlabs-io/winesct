@@ -6,6 +6,8 @@ This document describes the REST API endpoints available in the Wine Traceabilit
 
 **Base URL**: `https://your-domain.com/api`
 
+> 📚 **Related Documentation**: See [Architecture Documentation](./ARCHITECTURE.md) for system architecture details, [Developer Guide](./DEVELOPER_GUIDE.md) for implementation details, and [Security Guide](./SECURITY.md) for API security best practices.
+
 ## Authentication
 
 Most endpoints require Firebase Authentication. Include the Firebase Auth token in the request headers:
@@ -236,8 +238,16 @@ const wines = winesSnapshot.docs.map((doc) => ({
 For API support, please contact:
 
 - Email: api-support@your-domain.com
-- Documentation: https://docs.your-domain.com
+- Documentation: See [Documentation Index](./README.md) for complete guides
+- Troubleshooting: See [Troubleshooting Guide](./TROUBLESHOOTING.md) for common issues
 - GitHub Issues: https://github.com/your-org/winesct/issues
+
+## Related Documentation
+
+- [Architecture Documentation](./ARCHITECTURE.md) - System architecture and data models
+- [Developer Guide](./DEVELOPER_GUIDE.md) - Implementation and development workflow
+- [Security Guide](./SECURITY.md) - API security and authentication
+- [Setup Guide](./SETUP.md) - Environment configuration
 
 ## Changelog
 

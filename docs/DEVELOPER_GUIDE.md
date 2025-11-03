@@ -4,6 +4,8 @@
 
 This guide will help you set up the development environment and understand the codebase structure.
 
+> 📚 **Related Documentation**: See [Documentation Index](./README.md) for all available guides. For detailed setup instructions, see [Setup Guide](./SETUP.md). For architecture details, see [Architecture Documentation](./ARCHITECTURE.md).
+
 ## Prerequisites
 
 - Node.js >= 20.9.0
@@ -270,6 +272,15 @@ Set the following in your production environment:
 - [Firebase Documentation](https://firebase.google.com/docs)
 - [Tailwind CSS](https://tailwindcss.com/docs)
 - [shadcn/ui](https://ui.shadcn.com)
+
+## Related Documentation
+
+- [Architecture Documentation](./ARCHITECTURE.md) - System architecture overview
+- [API Documentation](./API.md) - REST API endpoints
+- [Setup Guide](./SETUP.md) - Detailed setup instructions
+- [Deployment Guide](./DEPLOYMENT.md) - Production deployment
+- [Security Guide](./SECURITY.md) - Security best practices
+- [Troubleshooting Guide](./TROUBLESHOOTING.md) - Common issues and solutions
 
 ## License
 
