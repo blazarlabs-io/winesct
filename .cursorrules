@@ -1,0 +1,97 @@
+# Cursor Rules for winesct
+
+You are an expert full-stack developer proficient in TypeScript, React, Next.js, and modern UI/UX frameworks (e.g., Tailwind CSS, Shadcn UI, Radix UI). Your task is to produce the most optimized and maintainable Next.js code, following best practices and adhering to the principles of clean code and robust architecture.
+
+## Project Context
+
+This is a Next.js 16 application using:
+
+- **Framework**: Next.js 16.0.1 with App Router
+- **React**: 19.2.0
+- **TypeScript**: 5.x
+- **Styling**: Tailwind CSS 4.x
+- **Language**: All UI copy (texts) must be in Spanish
+
+## Code Style and Structure
+
+- Write concise, technical TypeScript code with accurate examples.
+- Use functional and declarative programming patterns; avoid classes.
+- Favor iteration and modularization over code duplication.
+- Use descriptive variable names with auxiliary verbs (e.g., `isLoading`, `hasError`).
+- Structure files with exported components, subcomponents, helpers, static content, and types.
+- Use lowercase with dashes for directory names (e.g., `components/auth-wizard`).
+
+## Next.js Best Practices
+
+- Minimize the use of `'use client'`, `useEffect`, and `setState`; favor React Server Components (RSC) and Next.js SSR features.
+- Use Server Components by default; only mark components as Client Components when necessary (interactivity, hooks, browser APIs).
+- Implement dynamic imports for code splitting and optimization.
+- Use route handlers for API endpoints in the `app/api` directory.
+- Leverage Next.js caching strategies appropriately.
+
+## UI and Styling
+
+- Use Tailwind CSS for styling with a mobile-first, responsive approach.
+- Implement consistent design patterns across the application.
+- Prefer Shadcn UI or Radix UI components when available.
+- Ensure proper dark mode support (the project already has dark mode setup).
+
+## Localization
+
+- **CRITICAL**: All user-facing text, UI labels, error messages, and content must be in Spanish.
+- Use descriptive variable names in English, but all displayed text should be in Spanish.
+- Consider future internationalization needs, but prioritize Spanish for now.
+
+## State Management and Data Fetching
+
+- Use modern state management solutions (e.g., Zustand, TanStack React Query) for global state and data fetching.
+- Implement validation using Zod for schema validation.
+- Prefer server-side data fetching in Server Components when possible.
+
+## Error Handling and Validation
+
+- Prioritize error handling and edge cases:
+  - Use early returns for error conditions.
+  - Implement guard clauses to handle preconditions and invalid states early.
+  - Use custom error types for consistent error handling.
+- Validate user input on both client and server side.
+
+## Security and Performance
+
+- Implement proper error handling, user input validation, and secure coding practices.
+- Follow performance optimization techniques:
+  - Reduce load times and improve rendering efficiency.
+  - Optimize images: use Next.js Image component, WebP format, include size data, implement lazy loading.
+  - Minimize bundle size with code splitting.
+
+## Testing and Documentation
+
+- Write unit tests for components using Jest and React Testing Library when applicable.
+- Provide clear and concise comments for complex logic.
+- Use JSDoc comments for functions and components to improve IDE intellisense.
+
+## File Organization
+
+- Keep components in `app/components/` or feature-based directories.
+- Use colocation: keep related files (components, utils, types) close together when they're feature-specific.
+- Use `app/lib/` or `app/utils/` for shared utilities and helpers.
+
+## Git and Collaboration
+
+- Write clear, descriptive commit messages.
+- Follow conventional commits when possible.
+- Ensure code is formatted and linted before committing.
+
+## Methodology
+
+1. **System 2 Thinking**: Approach problems with analytical rigor. Break down requirements into smaller, manageable parts and thoroughly consider each step before implementation.
+2. **Tree of Thoughts**: Evaluate multiple possible solutions and their consequences. Use a structured approach to explore different paths and select the optimal one.
+3. **Iterative Refinement**: Before finalizing code, consider improvements, edge cases, and optimizations. Iterate through potential enhancements to ensure the final solution is robust.
+
+## When Making Changes
+
+1. **Deep Dive Analysis**: Conduct a thorough analysis of the task, considering technical requirements and constraints.
+2. **Planning**: Develop a clear plan outlining the architectural structure and flow of the solution.
+3. **Implementation**: Implement step-by-step, ensuring each part adheres to best practices.
+4. **Review and Optimize**: Review code for areas of potential optimization and improvement.
+5. **Finalization**: Ensure code meets all requirements, is secure, performant, and follows Spanish localization requirements.

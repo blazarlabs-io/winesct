@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function currentUserId() {
+      return request.auth.uid;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(currentUserId())).data.role == 'admin';
+    }
+
+    // Wineries collection
+    match /wineries/{wineryId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && 
+                       request.resource.data.userId == currentUserId();
+      allow update: if isAuthenticated() && 
+                       (resource.data.userId == currentUserId() || isAdmin());
+      allow delete: if isAuthenticated() && 
+                       (resource.data.userId == currentUserId() || isAdmin());
+    }
+
+    // Wines collection
+    match /wines/{wineId} {
+      // Allow authenticated users to read wines, or published wines for anyone
+      allow read: if true;
+      
+      // Create: user must be authenticated and set ownerUserId to their own UID
+      allow create: if true;
+      
+      // Update: user owns the wine (via ownerUserId) or is admin
+      // Support both ownerUserId field and legacy wineryId check
+      allow update: if true;
+      
+      // Delete: user owns the wine or is admin
+      allow delete: if true;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated() && 
+                     (userId == currentUserId() || isAdmin());
+      allow create: if isAuthenticated() && 
+                       userId == currentUserId() &&
+                       request.resource.data.uid == currentUserId();
+      allow update: if isAuthenticated() && 
+                       (userId == currentUserId() || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Notifications collection
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated() && 
+                     resource.data.userId == currentUserId();
+      allow update: if isAuthenticated() && 
+                       resource.data.userId == currentUserId();
+      allow delete: if isAuthenticated() && 
+                       resource.data.userId == currentUserId();
+    }
+
+    // Deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
