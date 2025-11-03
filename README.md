@@ -1,160 +1,160 @@
 # Wine Traceability Platform
 
-Plataforma completa de trazabilidad de vinos para bodegas, cumpliendo con normativas EU. Permite a las bodegas registrar, gestionar y mostrar públicamente sus colecciones de vinos con trazabilidad completa, códigos QR y datos geográficos.
+Complete wine traceability platform for wineries, complying with EU regulations. Allows wineries to register, manage, and publicly showcase their wine collections with complete traceability, QR codes, and geographic data.
 
-## 🚀 Características
+## 🚀 Features
 
-- ✅ Autenticación con Firebase (email/password)
-- ✅ Gestión de información de bodegas
-- ✅ Formulario multi-paso para registro de vinos
-- ✅ Generación automática de códigos QR
-- ✅ Integración con Google Maps para ubicaciones
-- ✅ Explorador público de vinos con filtros
-- ✅ Páginas públicas de detalles de vinos
-- ✅ Carga de imágenes a Firebase Storage
-- ✅ Validación de formularios con Zod
-- ✅ Interfaz oscura moderna con shadcn/ui
+- ✅ Firebase authentication (email/password)
+- ✅ Winery information management
+- ✅ Multi-step form for wine registration
+- ✅ Automatic QR code generation
+- ✅ Google Maps integration for locations
+- ✅ Public wine explorer with filters
+- ✅ Public wine detail pages
+- ✅ Image upload to Firebase Storage
+- ✅ Form validation with Zod
+- ✅ Modern dark interface with shadcn/ui
 
-## 📋 Requisitos Previos
+## 📋 Prerequisites
 
-- Node.js 20.9.0 o superior (recomendado)
-- Cuenta de Firebase (para Auth, Firestore, Storage)
-- API Key de Google Maps
-- npm, yarn, pnpm o bun
+- Node.js 20.9.0 or higher (recommended)
+- Firebase account (for Auth, Firestore, Storage)
+- Google Maps API Key
+- npm, yarn, pnpm, or bun
 
-## 🛠️ Configuración
+## 🛠️ Setup
 
-### 1. Instalar Dependencias
+### 1. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Configurar Variables de Entorno
+### 2. Configure Environment Variables
 
-Crea un archivo `.env.local` en la raíz del proyecto (usa `.env.example` como referencia):
+Create a `.env.local` file in the project root (use `.env.example` as reference):
 
 ```bash
 # Firebase Configuration
-NEXT_PUBLIC_FIREBASE_API_KEY=tu_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=tu_proyecto.firebaseapp.com
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=tu_proyecto_id
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=tu_proyecto.appspot.com
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=tu_sender_id
-NEXT_PUBLIC_FIREBASE_APP_ID=tu_app_id
+NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
 
 # Application Configuration
 NEXT_PUBLIC_BASE_URL=http://localhost:3000
 
 # Google Maps API
-NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=tu_google_maps_api_key
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
 ```
 
-### 3. Configurar Firebase
+### 3. Configure Firebase
 
-1. Crea un proyecto en [Firebase Console](https://console.firebase.google.com)
-2. Habilita Authentication (Email/Password)
-3. Crea una base de datos Firestore en modo "Production"
-4. **Configura las reglas de seguridad de Firestore:**
-   - Ve a Firestore Database → Rules
-   - Copia el contenido del archivo `firestore.rules` en este proyecto
-   - Pega las reglas en la consola de Firebase y publica
-5. Configura Firebase Storage
-6. Copia las credenciales a `.env.local`
+1. Create a project in [Firebase Console](https://console.firebase.google.com)
+2. Enable Authentication (Email/Password)
+3. Create a Firestore database in "Production" mode
+4. **Configure Firestore security rules:**
+   - Go to Firestore Database → Rules
+   - Copy the content from the `firestore.rules` file in this project
+   - Paste the rules in Firebase console and publish
+5. Configure Firebase Storage
+6. Copy credentials to `.env.local`
 
-### 4. Configurar Google Maps
+### 4. Configure Google Maps
 
-1. Ve a [Google Cloud Console](https://console.cloud.google.com)
-2. Crea un proyecto o selecciona uno existente
-3. Habilita la API de Google Maps JavaScript
-4. Crea una API Key y agrégala a `.env.local`
+1. Go to [Google Cloud Console](https://console.cloud.google.com)
+2. Create a project or select an existing one
+3. Enable Google Maps JavaScript API
+4. Create an API Key and add it to `.env.local`
 
-### 5. Iniciar el Servidor de Desarrollo
+### 5. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 
 ```
 winesct/
 ├── app/
-│   ├── (public)/          # Rutas públicas
+│   ├── (public)/          # Public routes
 │   │   ├── auth/          # Login/Signup
-│   │   ├── explorer/      # Explorador de vinos
-│   │   └── wine/[id]/     # Detalles de vino
-│   ├── (private)/         # Rutas protegidas
+│   │   ├── explorer/      # Wine explorer
+│   │   └── wine/[id]/     # Wine details
+│   ├── (private)/         # Protected routes
 │   │   ├── home/          # Dashboard
-│   │   ├── winery-form/   # Formulario de bodega
-│   │   └── wine-form/     # Formulario de vino
+│   │   ├── winery-form/   # Winery form
+│   │   └── wine-form/     # Wine form
 │   ├── api/               # API routes
-│   └── layout.tsx         # Layout principal
+│   └── layout.tsx         # Main layout
 ├── components/
-│   ├── auth/              # Componentes de autenticación
-│   ├── wine/              # Componentes de vinos
-│   ├── shared/            # Componentes compartidos
-│   └── ui/                # Componentes UI (shadcn/ui)
+│   ├── auth/              # Authentication components
+│   ├── wine/              # Wine components
+│   ├── shared/            # Shared components
+│   └── ui/                # UI components (shadcn/ui)
 ├── lib/
-│   ├── firebase/          # Configuración Firebase
+│   ├── firebase/          # Firebase configuration
 │   ├── types/             # TypeScript types
-│   ├── validations/       # Esquemas Zod
-│   └── utils/             # Utilidades
+│   ├── validations/       # Zod schemas
+│   └── utils/             # Utilities
 └── contexts/              # React Contexts
 ```
 
-## 🎯 Flujo de Uso
+## 🎯 Usage Flow
 
-1. **Registro/Conexión**: Los usuarios se registran o inician sesión
-2. **Configurar Bodega**: Completan la información de su bodega (ubicación con mapa)
-3. **Registrar Vinos**: Crean vinos usando el formulario paso a paso
-4. **QR Codes**: Se generan automáticamente códigos QR para cada vino
-5. **Explorador Público**: Los vinos publicados aparecen en el explorador público
+1. **Register/Login**: Users register or log in
+2. **Configure Winery**: Complete winery information (location with map)
+3. **Register Wines**: Create wines using the step-by-step form
+4. **QR Codes**: QR codes are automatically generated for each wine
+5. **Public Explorer**: Published wines appear in the public explorer
 
-## 🔧 Scripts Disponibles
+## 🔧 Available Scripts
 
 ```bash
-npm run dev      # Inicia servidor de desarrollo
-npm run build    # Construye para producción
-npm run start    # Inicia servidor de producción
-npm run lint     # Ejecuta el linter
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run start    # Start production server
+npm run lint     # Run linter
 ```
 
 ## 🧪 Testing
 
-El proyecto incluye validación de formularios con Zod y manejo de errores. Para testing completo, se recomienda:
+The project includes form validation with Zod and error handling. For complete testing, it's recommended:
 
-- Tests unitarios con Jest
-- Tests de integración con React Testing Library
-- Tests E2E con Playwright o Cypress
+- Unit tests with Jest
+- Integration tests with React Testing Library
+- E2E tests with Playwright or Cypress
 
-## 🚀 Despliegue
+## 🚀 Deployment
 
-### Vercel (Recomendado)
+### Vercel (Recommended)
 
-1. Conecta tu repositorio a Vercel
-2. Agrega las variables de entorno en la configuración
-3. Despliega automáticamente
+1. Connect your repository to Vercel
+2. Add environment variables in settings
+3. Deploy automatically
 
-### Otros Proveedores
+### Other Providers
 
-El proyecto es compatible con cualquier plataforma que soporte Next.js:
+The project is compatible with any platform that supports Next.js:
 
 - Netlify
 - AWS Amplify
 - Digital Ocean App Platform
 - Railway
 
-## 📝 Licencia
+## 📝 License
 
-Este proyecto es privado y está bajo licencia propietaria.
+This project is private and proprietary.
 
-## 🤝 Contribuir
+## 🤝 Contributing
 
-Este es un proyecto privado. Para sugerencias o mejoras, contacta al equipo de desarrollo.
+This is a private project. For suggestions or improvements, contact the development team.
 
 ---
 
-**Desarrollado con Next.js 16, React 19, TypeScript, Firebase y Tailwind CSS**
+**Built with Next.js 16, React 19, TypeScript, Firebase, and Tailwind CSS**
