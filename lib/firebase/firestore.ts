@@ -264,7 +264,27 @@ export async function saveWinery(
   wineryId: string,
   data: Partial<WineryGeneralInfo>
 ): Promise<void> {
-  await setDocument<WineryGeneralInfo>("wineries", wineryId, data, true);
+  // Check if the winery document exists to determine if this is a create or update
+  let isUpdate = false;
+  try {
+    const existingWinery = await getWinery(wineryId);
+    isUpdate = !!existingWinery;
+  } catch (error) {
+    // If reading fails (e.g., permission denied for non-existent doc), assume it's a create
+    const firebaseError = error as { code?: string };
+    if (
+      firebaseError.code === "permission-denied" ||
+      firebaseError.code === "not-found"
+    ) {
+      isUpdate = false;
+    } else {
+      // Re-throw other errors
+      throw error;
+    }
+  }
+
+  // Use merge=true for updates, merge=false for creates
+  await setDocument<WineryGeneralInfo>("wineries", wineryId, data, isUpdate);
 }
 
 // Specific helpers for wines
