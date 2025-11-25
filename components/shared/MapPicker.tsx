@@ -174,9 +174,10 @@ export function MapPicker({
 
         const newMap = new google.maps.Map(mapRef.current, {
           center: defaultCenter,
-          zoom: 6,
+          zoom: 8,
           mapTypeControl: true,
           streetViewControl: false,
+          mapTypeId: google.maps.MapTypeId.HYBRID,
         });
 
         const newGeocoder = new google.maps.Geocoder();

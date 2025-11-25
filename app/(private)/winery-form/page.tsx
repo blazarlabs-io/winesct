@@ -63,8 +63,8 @@ export default function WineryFormPage() {
       noOfBottlesProducedPerYear: "",
       grapeVarieties: "",
       wineryHeadquarters: {
-        latitude: 48.8566,
-        longitude: 2.3522,
+        latitude: 47.009435,
+        longitude: 28.834356,
         address: "",
       },
       wineryRepresentative: {
@@ -77,7 +77,11 @@ export default function WineryFormPage() {
   });
 
   const watchedCoordinates = watch("wineryHeadquarters");
-
+  const defaultCoordinates = {
+    latitude: 47.009435,
+    longitude: 28.834356,
+    address: "",
+  };
   useEffect(() => {
     if (user) {
       loadWineryData();
@@ -106,7 +110,10 @@ export default function WineryFormPage() {
           winery.noOfBottlesProducedPerYear
         );
         setValue("grapeVarieties", winery.grapeVarieties);
-        setValue("wineryHeadquarters", winery.wineryHeadquarters);
+        setValue(
+          "wineryHeadquarters",
+          winery.wineryHeadquarters || defaultCoordinates
+        );
         setValue("wineryRepresentative", winery.wineryRepresentative);
         setValue("certifications", winery.certifications);
       }
